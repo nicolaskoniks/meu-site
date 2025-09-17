@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>nicA — esquizo</title>
+  <meta name="description" content="Página pessoal melancólica em preto e branco." />
+
+  <style>
+    :root{
+      --bg1:#0b0b0b;
+      --bg2:#1b1b1b;
+      --muted:#9a9a9a;
+      --accent:#e9e9e9;
+      --glass: rgba(255,255,255,0.04);
+      --card-bg: rgba(255,255,255,0.03);
+      --radius:18px;
+      --max-width:920px;
+      font-family: "Georgia", Cambria, "Times New Roman", Times, serif;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      min-height:100%;
+      background:linear-gradient(170deg,var(--bg1),var(--bg2));
+      color:var(--accent);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:48px 24px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--max-width);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      box-shadow:0 10px 40px rgba(0,0,0,0.6);
+      display:grid;
+      grid-template-columns:360px 1fr;
+      gap:32px;
+      padding:36px;
+      align-items:center;
+      backdrop-filter: blur(6px) saturate(70%);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .profile-wrap{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      align-items:center;
+      text-align:center;
+    }
+
+    .photo{
+      width:260px;
+      height:260px;
+      border-radius:50%;
+      overflow:hidden;
+      display:grid;
+      place-items:center;
+      border:6px solid rgba(255,255,255,0.03);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow:0 8px 30px rgba(0,0,0,0.7) inset;
+    }
+
+    .photo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      filter:grayscale(100%) contrast(95%);
+      transform:scale(1.02);
+      transition:transform 500ms ease, filter 500ms ease;
+    }
+    .photo:hover img{ transform:scale(1.06); filter:grayscale(100%) contrast(115%) saturate(60%); }
+
+    .name{font-size:26px; letter-spacing:0.6px; color:var(--accent);}
+    .role{font-size:13px; color:var(--muted); text-transform:uppercase; letter-spacing:1.4px}
+
+    .drop-hint{display:none}
+
+    .meta{padding-right:6px;}
+
+    h1{
+      margin:0 0 12px 0;
+      font-size:34px;
+      letter-spacing:0.4px;
+      color:var(--accent);
+    }
+    p.lead{
+      margin:0 0 18px 0;
+      color:var(--muted);
+      line-height:1.6;
+      font-size:15px;
+      max-width:54ch;
+    }
+
+    .quote{
+      font-style:italic;
+      color:rgba(255,255,255,0.85);
+      margin:24px 0;
+      opacity:0.95;
+    }
+
+    footer{ margin-top:28px; color:var(--muted); font-size:12px; text-align:center }
+
+    @media (max-width:880px){
+      .card{ grid-template-columns:1fr; padding:28px; gap:18px }
+      .photo{ width:200px; height:200px }
+    }
+
+    .fade-in{ animation:fadeUp .9s cubic-bezier(.2,.9,.2,1) both }
+    @keyframes fadeUp{ from{ opacity:0; transform:translateY(14px)} to{opacity:1; transform:none} }
+  </style>
+</head>
+<body>
+
+  <main class="card fade-in" role="main">
+
+    <section class="profile-wrap" aria-label="foto e nome">
+      <div class="photo">
+        <img id="profileImg" src="fotoperfil.png" alt="Foto de nicA" />
+      </div>
+
+      <div class="name">nicA</div>
+      <div class="role">⛧</div>
+    </section>
+
+    <section class="meta">
+      <h1>em desenvolvimento!</h1>
+      <p class="lead">o caos é a matriz da criação.</p>
+
+      <blockquote class="quote">"o caos é inevitável."</blockquote>
+
+      <p><strong>em breve!</strong></p>
+
+      <footer>by: nicA - @nichaxouss</footer>
+    </section>
+
+  </main>
+
+</body>
+</html>
